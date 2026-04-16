@@ -1,0 +1,13 @@
+{% if user.is_authenticated %}
+    <p>Bem-vindo, {{ user.username }}</p>
+
+    <a href="{% url 'perfil' %}">perfil</a>
+
+    <form action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button type="submit">Sair</button>
+    </form>
+
+{% else %}
+    <a href="{% url 'login' %}">Login</a>
+{% endif %}

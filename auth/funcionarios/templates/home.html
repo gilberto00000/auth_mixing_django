@@ -1,0 +1,7 @@
+<h1>Bem-vindo ao sistema</h1>
+
+{% if user.is_authenticated %}
+    <a href="{% url 'painel' %}">Ir para o Painel</a>
+{% else %}
+    <a href="{% url 'login' %}">Fazer Login</a>
+{% endif %}
